@@ -1,0 +1,33 @@
+<x-subchapter>Tables and media</x-subchapter>
+<section data-citations="short">
+  <div class="slide-title">
+    <h2>Tables, images and video</h2>
+  </div>
+  <div class="slide-content">
+    <div style="display: flex; gap: 40px; align-items: flex-start;">
+      <div style="flex: 1;">
+        <p>Add <code>class="slide-table"</code> to a table:</p>
+        <table class="slide-table">
+          <thead>
+            <tr><th>Folder</th><th>Contents</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>slides/</code></td><td>slide files</td></tr>
+            <tr><td><code>latex/</code></td><td>LaTeX sources and data</td></tr>
+            <tr><td><code>public/media/</code></td><td>images and videos</td></tr>
+            <tr><td><code>styles/</code></td><td>colors and layout</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 2rem;">Files in <code>public/media/</code> are copied next to the built deck. <code>data-autoplay</code> starts a video with its slide.</p>
+        <pre><code class="language-html" data-trim><script type="text/template">
+<video src="./media/imex_spiral.mp4"
+       data-autoplay loop muted controls></video>
+        </script></code></pre>
+      </div>
+      <div style="flex: 1; text-align: center;">
+        <video src="./media/imex_spiral.mp4" data-autoplay loop muted controls style="width: 100%;"></video>
+        Short citation <cite-ref key="AscherImex"></cite-ref>
+      </div>
+    </div>
+  </div>
+</section>

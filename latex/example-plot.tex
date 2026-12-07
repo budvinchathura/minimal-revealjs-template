@@ -1,0 +1,13 @@
+% Body of a <latex src="example-plot.tex"> block; the data path is relative to
+% the latex/ folder.
+\begin{tikzpicture}
+  \begin{loglogaxis}[
+    width=9cm, height=6cm,
+    xlabel={Step size $h$}, ylabel={Error},
+    legend pos=south east, grid=major, grid style={gray!30},
+  ]
+    \addplot+[thick] table[col sep=comma, x=h, y=first] {data/example.csv};
+    \addplot+[thick] table[col sep=comma, x=h, y=second] {data/example.csv};
+    \legend{First order, Second order}
+  \end{loglogaxis}
+\end{tikzpicture}

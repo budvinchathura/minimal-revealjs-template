@@ -1,0 +1,27 @@
+<x-chapter>Math and figures</x-chapter>
+<x-subchapter>Math</x-subchapter>
+<section>
+  <div class="slide-title">
+    <h2>Math is typeset at build time</h2>
+  </div>
+  <div class="slide-content">
+    <div style="display: flex; gap: 40px; align-items: flex-start;">
+      <div style="flex: 1;">
+        <p>Write inline math like $e^{i\pi} + 1 = 0$, or display math:</p>
+        $$\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}$$
+        <ul>
+          <li>MathJax runs during the build and creates inline SVGs</li>
+          <li><strong>Click an equation</strong> to copy its LaTeX</li>
+          <li>TeX errors are shown on the slide and in the terminal</li>
+        </ul>
+      </div>
+      <div style="flex: 1;">
+        <pre><code class="language-html" data-trim><script type="text/template">
+<p>Write inline math like $e^{i\pi} + 1 = 0$, or display math:</p>
+
+$$\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}$$
+        </script></code></pre>
+      </div>
+    </div>
+  </div>
+</section>

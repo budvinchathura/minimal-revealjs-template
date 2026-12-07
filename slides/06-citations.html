@@ -1,0 +1,33 @@
+<x-subchapter>Citations</x-subchapter>
+<!-- data-citations="full": the footer shows full references instead of "Author, Year" -->
+<section data-citations="full">
+  <div class="slide-title">
+    <h2>Citations from BibTeX</h2>
+  </div>
+  <div class="slide-content">
+    <div style="display: flex; gap: 40px; align-items: flex-start;">
+      <div style="flex: 1;">
+        <ul>
+          <li>LaTeX <cite-ref key="lamport1994latex"></cite-ref> builds on TeX <cite-ref key="knuth1984texbook"></cite-ref></li>
+          <li>MathJax brings it to the web <cite-ref key="cervone2012mathjax"></cite-ref></li>
+        </ul>
+        <p>Numbers follow the order of first citation. This slide's footer shows the full references.</p>
+        <p><code> data-citations="short"</code> will show only "Author, Year" in the footer. The references slide will always show full references.</p>
+        <p>Entries come from <code>refs.bib</code>. The references slide only needs the placeholder</p>
+        <pre style="width: fit-content;"><code class="language-html" data-trim><script type="text/template">
+<div id="bibliography"></div>
+        </script></code></pre>
+      </div>
+      <div style="flex: 1;">
+        <pre><code class="language-html" data-trim><script type="text/template">
+<section data-citations="full">
+  LaTeX <cite-ref key="lamport1994latex"></cite-ref>
+  builds on TeX
+  <cite-ref key="knuth1984texbook"></cite-ref>
+</section>
+        </script></code></pre>
+
+      </div>
+    </div>
+  </div>
+</section>

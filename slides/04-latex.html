@@ -1,0 +1,39 @@
+<x-subchapter>LaTeX figures</x-subchapter>
+<section>
+  <div class="slide-title">
+    <h2>Full LaTeX: TikZ, pgfplots, any package</h2>
+  </div>
+  <div class="slide-content">
+    <p><code>&lt;latex&gt;</code> blocks are compiled with your local TeX distribution and inlined as SVG.</p>
+    <div style="display: flex; gap: 40px; align-items: flex-start; margin-top: 2rem;">
+      <div style="flex: 1; text-align: center;">
+        <h3>Inline</h3>
+        <!-- The script "text/x-latex" wrapper keeps the HTML parser away from TikZ syntax -->
+        <latex scale="2.6" alt="Slide files are built into one index.html"><script type="text/x-latex">
+          \begin{tikzpicture}[box/.style={draw, rounded corners, thick, fill=blue!8, minimum height=0.8cm}]
+            \node[box] (in) {\texttt{slides/}};
+            \node[box, right=1.6cm of in] (out) {\texttt{index.html}};
+            \draw[-Stealth, thick] (in) -- node[above] {build} (out);
+          \end{tikzpicture}
+        </script></latex>
+        <pre style="margin-top: 2rem;"><code class="language-html" data-trim>
+&lt;latex scale="2.6">&lt;script type="text/x-latex">
+  \begin{tikzpicture}
+    \node[box] (in) {\texttt{slides/}};
+    ...
+  \end{tikzpicture}
+&lt;/script>&lt;/latex>
+        </code></pre>
+        <p>Shared packages go in <code>latex/preamble.tex</code>.</p>
+      </div>
+      <div style="flex: 1; text-align: center;">
+        <h3>From a file</h3>
+        <latex src="example-plot.tex" width="80%" alt="Log-log plot of two example series read from a CSV file"></latex>
+        <pre><code class="language-html" data-trim><script type="text/template">
+<latex src="example-plot.tex" width="80%"></latex>
+        </script></code></pre>
+        <p>The file in <code>latex/</code> can read data, here a CSV.</p>
+      </div>
+    </div>
+  </div>
+</section>

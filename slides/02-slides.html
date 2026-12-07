@@ -1,0 +1,37 @@
+<x-chapter>Slides and chapters</x-chapter>
+<section>
+  <div class="slide-title">
+    <h2>Slides are plain HTML</h2>
+  </div>
+  <div class="slide-content">
+    <div style="display: flex; gap: 40px; align-items: flex-start;">
+      <div style="flex: 2;">
+        <ul>
+          <li>Put any number of slides in each <code>slides/*.html</code> file</li>
+          <li>Files are included in name order</li>
+          <li>Files starting with <code>_</code> are skipped, handy for drafts</li>
+          <li><code>&lt;x-chapter&gt;</code> and <code>&lt;x-subchapter&gt;</code> build the table of contents</li>
+          <li>The bottom-left button jumps back to it</li>
+        </ul>
+      </div>
+      <div style="flex: 3;">
+        <!-- A script "text/template" wrapper shows markup literally -->
+        <pre><code class="language-html" data-trim><script type="text/template">
+<x-chapter>Slides and chapters</x-chapter>
+<section>
+  <div class="slide-title">
+    <h2>Slides are plain HTML</h2>
+  </div>
+  <div class="slide-content">
+    ...
+  </div>
+</section>
+        </script></code></pre>
+        <p>The table of contents slide only needs a placeholder:</p>
+        <pre><code class="language-html" data-trim><script type="text/template">
+<div class="slide-content" id="toc-placeholder"></div>
+        </script></code></pre>
+      </div>
+    </div>
+  </div>
+</section>

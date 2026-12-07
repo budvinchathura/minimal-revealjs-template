@@ -1,0 +1,25 @@
+<x-chapter>Content</x-chapter>
+<x-subchapter>Code</x-subchapter>
+<section>
+  <div class="slide-title">
+    <h2>Code highlighting, line by line</h2>
+  </div>
+  <div class="slide-content">
+    <p><code>data-line-numbers="1-12|5|7|9"</code> steps through these plugin settings on each click:</p>
+    <pre style="width: 60%; margin: 1.5rem auto;"><code class="language-js" data-trim data-line-numbers="1-12|5|7|9">
+// vite.config.js
+slides({
+  slidesDir: 'slides',
+  bibFile: 'refs.bib',
+  citationStyle: 'vancouver',   // or 'apa', 'harvard1'
+  // reference footer on slides that cite something
+  slideCitations: 'short',      // or 'full', 'none'
+  // custom math macros
+  tex: { macros: { R: '\\mathbb{R}' } },
+  // also list entries that are never cited
+  includeUncited: false,
+})
+    </code></pre>
+    <p><code>data-trim</code> removes the surrounding indentation. Highlighting is also done at build time.</p>
+  </div>
+</section>

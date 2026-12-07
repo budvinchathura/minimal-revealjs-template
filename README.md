@@ -6,9 +6,8 @@ highlighting.
 
 `npm run build` produces **one self-contained `index.html`**: all JavaScript,
 CSS and fonts are inlined and nothing is fetched from a CDN. Only your media
-files (figures, videos, …) sit next to it, along with a
-`THIRD-PARTY-LICENSES.md` notice for the bundled libraries, so you can copy the
-`dist/` folder to any machine and present offline, even straight from `file://`.
+files (figures, videos, …) sit next to it, so you can copy the `dist/` folder to
+any machine and present offline, even straight from `file://`.
 
 **Live demo:** https://budvinchathura.github.io/minimal-revealjs-template/
 
@@ -27,7 +26,7 @@ Requires Node.js 20.19+ or 22.12+.
 
 | Path | Purpose |
 | --- | --- |
-| `slides/*.html` | Slide files, included in file-name order (`00-cover.html`, `01-…`). Files starting with `_` are skipped (drafts, e.g. `_04-model.html`). |
+| `slides/*.html` | Slide files, included in file-name order (`00-cover.html`, `01-…`). Files starting with `_` are skipped (drafts, e.g. `_backup.html`). |
 | `refs.bib` | BibTeX source for citations. |
 | `latex/` | Sources for `<latex>` blocks (TikZ, pgfplots, …), their data files, and `preamble.tex`. |
 | `public/media/` | Figures, images, videos. Reference them as `./media/figure.svg`. Copied to `dist/media/` as-is. |
@@ -80,7 +79,7 @@ on PATH; decks without `<latex>` blocks don't need TeX at all.
 
 ```html
 <!-- From a file in latex/ (paths inside it, e.g. CSV files, are relative to latex/) -->
-<latex src="training-curves.tex" width="60%" alt="Training loss per epoch"></latex>
+<latex src="example-plot.tex" width="60%" alt="Error against step size"></latex>
 
 <!-- Inline; the script wrapper keeps the HTML parser away from TikZ syntax -->
 <latex scale="2"><script type="text/x-latex">
@@ -141,8 +140,8 @@ corner jumps back to the TOC slide.
 ## Citations
 
 ```html
-<cite-ref key="smith2024"></cite-ref>             <!-- [1] -->
-<cite-ref key="smith2024, liu2022"></cite-ref>    <!-- [1, 3] -->
+<cite-ref key="lamport1994latex"></cite-ref>                      <!-- [1] -->
+<cite-ref key="lamport1994latex, cervone2012mathjax"></cite-ref> <!-- [1, 3] -->
 ```
 
 References are numbered in order of first citation. Add a references slide with:
@@ -155,7 +154,7 @@ Every slide that cites something also gets a footer listing those references,
 so the audience can follow them without the references slide:
 
 ```
-[2] Garcia et al., 2023    [3] Brown, 2021
+[2] Knuth, 1984    [3] Cervone, 2012
 ```
 
 Set the default with `slideCitations` in `vite.config.js` (`'short'`, `'full'`
@@ -215,8 +214,6 @@ Built on [reveal.js](https://revealjs.com/) (including its *simple* theme),
 with [vite-plugin-singlefile](https://github.com/richardtallent/vite-plugin-singlefile),
 and fonts from [Fontsource](https://fontsource.org/) (Lato, News Cycle,
 JetBrains Mono; SIL Open Font License).
-
-The references in `refs.bib` are fictional examples.
 
 ## License
 
