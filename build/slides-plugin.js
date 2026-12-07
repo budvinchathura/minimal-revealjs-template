@@ -21,6 +21,7 @@ const RESOLVED_STYLES_ID = `\0${STYLES_ID}`;
  * @param {object} [userOptions]
  * @param {string} [userOptions.slidesDir='slides'] Folder with the slide files.
  * @param {string} [userOptions.bibFile='refs.bib'] BibTeX file for citations.
+ * @param {string} [userOptions.latexDir='latex'] Folder for <latex> sources and latex/preamble.tex.
  * @param {string} [userOptions.citationStyle='vancouver'] CSL template (apa, vancouver, harvard1).
  * @param {boolean} [userOptions.includeUncited=false] List uncited entries in the bibliography too.
  * @param {'short' | 'full' | 'none'} [userOptions.slideCitations='short'] Footer listing the
@@ -34,7 +35,9 @@ export default function slides(userOptions = {}) {
   let pending = Promise.resolve();
 
   const isDeckSource = (file) =>
-    file === options.bibFile || (path.posix.dirname(file) === options.slidesDir && file.endsWith('.html'));
+    file === options.bibFile ||
+    file.startsWith(`${options.latexDir}/`) ||
+    (path.posix.dirname(file) === options.slidesDir && file.endsWith('.html'));
 
   return {
     name: 'reveal-slides',
@@ -45,6 +48,8 @@ export default function slides(userOptions = {}) {
       options = {
         slidesDir: normalizePath(path.resolve(config.root, userOptions.slidesDir ?? 'slides')),
         bibFile: normalizePath(path.resolve(config.root, userOptions.bibFile ?? 'refs.bib')),
+        latexDir: normalizePath(path.resolve(config.root, userOptions.latexDir ?? 'latex')),
+        cacheDir: path.resolve(config.root, 'node_modules/.cache/latex'),
         citationStyle: userOptions.citationStyle ?? 'vancouver',
         includeUncited: userOptions.includeUncited ?? false,
         slideCitations: userOptions.slideCitations ?? 'short',

@@ -58,7 +58,7 @@ export async function renderMath(MathJax, doc, { warn }) {
   }
 }
 
-function slideLabel(element) {
+export function slideLabel(element) {
   const title = element.closest('section')?.querySelector('h1, h2, h3')?.textContent.trim();
   return title ? ` (slide "${title}")` : '';
 }

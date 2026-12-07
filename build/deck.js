@@ -1,5 +1,6 @@
 // Assembles slides/*.html into one deck and resolves everything that can be
-// done ahead of time: chapters + TOC, code highlighting, citations and math.
+// done ahead of time: chapters + TOC, <latex> blocks, code highlighting,
+// citations and math.
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -7,6 +8,7 @@ import path from 'node:path';
 import { buildTableOfContents } from './chapters.js';
 import { renderCitations } from './citations.js';
 import { highlightCode } from './highlight.js';
+import { renderLatexBlocks } from './latex.js';
 import { getMathJax, renderMath } from './math.js';
 
 /** Slide files in deck order: sorted by name, skipping files that start with "_". */
@@ -30,9 +32,11 @@ export async function buildDeck(options) {
     `<!DOCTYPE html><html><head></head><body>${sources.join('\n')}</body></html>`,
   );
 
-  // Order matters: the TOC copies chapter titles before math is typeset, and
-  // code is highlighted before citations so <cite-ref> inside code stays literal.
+  // Order matters: the TOC copies chapter titles before math is typeset,
+  // <latex> blocks become SVG before anything else looks inside them, and code
+  // is highlighted before citations so <cite-ref> inside code stays literal.
   buildTableOfContents(doc, warn);
+  await renderLatexBlocks(doc, options);
   highlightCode(doc, warn);
   renderCitations(doc, { bibtex, style: citationStyle, includeUncited, slideCitations, warn });
   await renderMath(MathJax, doc, options);

@@ -106,6 +106,28 @@ body {
   100% { opacity: 0; }
 }
 
+/* <latex> blocks compiled to SVG (build/latex.js). */
+.reveal .latex {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.reveal .latex svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.reveal .latex-error {
+  padding: 0.3em 0.6em;
+  border: 2px dashed #b91c1c;
+  color: #b91c1c;
+  font-family: var(--r-code-font);
+  font-size: 0.6em;
+  white-space: pre-wrap;
+}
+
 /* Footer listing the references cited on a slide (build/citations.js). */
 .reveal .slides section.has-slide-citations {
   height: 100%;

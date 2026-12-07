@@ -29,6 +29,7 @@ Requires Node.js 20.19+ or 22.12+.
 | --- | --- |
 | `slides/*.html` | Slide files, included in file-name order (`00-cover.html`, `01-…`). Files starting with `_` are skipped (drafts, e.g. `_04-model.html`). |
 | `refs.bib` | BibTeX source for citations. |
+| `latex/` | Sources for `<latex>` blocks (TikZ, pgfplots, …), their data files, and `preamble.tex`. |
 | `public/media/` | Figures, images, videos. Reference them as `./media/figure.svg`. Copied to `dist/media/` as-is. |
 | `styles/custom.css` | Theme colors and layout helpers. |
 | `styles/code.css` | Code listing style (dark *a11y-dark* theme). |
@@ -48,6 +49,8 @@ ship:
 - **Citations and bibliography** are resolved from `refs.bib`.
 - **Code** is highlighted with highlight.js.
 - **Chapters / TOC** are generated from the chapter markers.
+- **`<latex>` blocks** (optional) are compiled with your local TeX distribution
+  and inlined as SVG.
 
 Warnings (TeX errors, unknown citation keys, unknown code languages) are
 printed in the terminal. TeX errors are also shown in place on the slide.
@@ -66,6 +69,38 @@ Custom macros go in `vite.config.js`:
 ```js
 slides({ tex: { macros: { R: '\\mathbb{R}', norm: ['\\lVert #1 \\rVert', 1] } } })
 ```
+
+## LaTeX blocks (TikZ, pgfplots, …)
+
+For anything beyond math (TikZ diagrams, pgfplots charts from data files, any
+LaTeX package), use a `<latex>` block. It is compiled with your local TeX
+distribution at build time and inlined as SVG, so the built deck still needs
+nothing else. This requires **TeX Live or MiKTeX** with `latex` and `dvisvgm`
+on PATH; decks without `<latex>` blocks don't need TeX at all.
+
+```html
+<!-- From a file in latex/ (paths inside it, e.g. CSV files, are relative to latex/) -->
+<latex src="training-curves.tex" width="60%" alt="Training loss per epoch"></latex>
+
+<!-- Inline; the script wrapper keeps the HTML parser away from TikZ syntax -->
+<latex scale="2"><script type="text/x-latex">
+  \begin{tikzpicture} \draw[-Stealth] (0,0) -- node[above] {$x$} (2,0); \end{tikzpicture}
+</script></latex>
+```
+
+- The source is a document body, wrapped in a `standalone` document with
+  `latex/preamble.tex` (put shared `\usepackage` lines there). A source that
+  contains `\documentclass` is compiled as-is.
+- Size: `width` (e.g. `60%`, `800px`), or `scale` times the natural size
+  (default 3, so 10pt text in the figure matches the slide's body text).
+- Black in the figure follows the slide's text color; `alt` adds a text
+  description for screen readers.
+- Compiled figures are cached in `node_modules/.cache/latex` and recompiled
+  only when the block, the preamble or a file it reads changes. In `npm start`,
+  saving any file in `latex/` updates the slide.
+- LaTeX errors are shown in place on the slide and in the terminal, with the
+  line number in your source. Using `<latex>` without a TeX distribution stops
+  the build with an error.
 
 ## Chapters and table of contents
 
