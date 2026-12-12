@@ -78,8 +78,9 @@ body {
   margin-left: 3.5em;
 }
 
-/* Click an equation to copy its LaTeX (copy-latex.js). */
-.reveal .slides mjx-container[data-latex] {
+/* Click an equation or <latex> figure to copy its LaTeX (copy-latex.js). */
+.reveal .slides mjx-container[data-latex],
+.reveal .slides .latex[data-latex] {
   cursor: copy;
 }
 

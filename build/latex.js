@@ -49,7 +49,8 @@ export async function renderLatexBlocks(doc, { latexDir, cacheDir, warn }) {
       const { source, bodyLine } = wrapDocument(body, preamble);
       const key = hash(source).slice(0, 16);
       const svg = await compile(source, { base: path.join(cacheDir, key), cwd, latexDir, bodyLine });
-      block.replaceWith(figure(doc, block, prefixIds(svg, key)));
+      // The compiled document without the build-only driver line, for copy-latex.js.
+      block.replaceWith(figure(doc, block, prefixIds(svg, key), source.replace(DRIVER, '').trimStart()));
     } catch (error) {
       if (!(error instanceof LatexError)) {
         throw error;
@@ -171,9 +172,11 @@ function prefixIds(svg, key) {
     .replace(/url\(#([^)]+)\)/g, `url(#${prefix}$1)`);
 }
 
-function figure(doc, block, svgSource) {
+function figure(doc, block, svgSource, latexSource) {
   const wrapper = doc.createElement('span');
   wrapper.className = 'latex';
+  // The source, for copy-latex.js (click the figure to copy it).
+  wrapper.setAttribute('data-latex', latexSource);
   wrapper.innerHTML = svgSource;
   const svg = wrapper.querySelector('svg');
 

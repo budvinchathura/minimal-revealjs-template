@@ -1,11 +1,15 @@
-// Copy rendered math as LaTeX. The build stores each expression's TeX source
-// in data-latex on its <mjx-container> (build/math.js).
+// Copy rendered math and <latex> figures as LaTeX. The build stores the TeX
+// source in data-latex on each <mjx-container> (build/math.js) and each
+// <latex> figure (build/latex.js).
 //
-// - Click an equation: its LaTeX is copied (without delimiters).
-// - Copy a selection (Ctrl/Cmd+C): equations in it become $…$ / $$…$$, so a
-//   copied sentence or bullet pastes as LaTeX/Markdown source.
+// - Click an equation or figure: its LaTeX is copied (without delimiters).
+// - Copy a selection (Ctrl/Cmd+C): equations in it become $…$ / $$…$$ and
+//   figures become their source, so a copied sentence or bullet pastes as
+//   LaTeX/Markdown source.
 
-const MATH = 'mjx-container[data-latex]';
+// MathJax also tags the inner nodes of an equation with data-latex; only the
+// outermost element is copied.
+const MATH = 'mjx-container[data-latex], .latex[data-latex]';
 
 export function enableLatexCopy() {
   document.addEventListener('click', onClick);
@@ -71,7 +75,11 @@ function onCopy(event) {
   }
   for (const math of equations) {
     const latex = math.dataset.latex;
-    math.replaceWith(math.getAttribute('display') === 'true' ? `\n$$${latex}$$\n` : `$${latex}$`);
+    if (math.matches('mjx-container')) {
+      math.replaceWith(math.getAttribute('display') === 'true' ? `\n$$${latex}$$\n` : `$${latex}$`);
+    } else {
+      math.replaceWith(`\n${latex}\n`);
+    }
   }
 
   event.clipboardData.setData('text/plain', tidyWhitespace(copy.textContent));

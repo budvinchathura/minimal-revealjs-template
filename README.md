@@ -60,7 +60,8 @@ Use `$…$` or `\(…\)` inline and `$$…$$` or `\[…\]` for display math. Wri
 literal dollar sign as `\$`. Math inside `<pre>`/`<code>` is left alone.
 
 To copy an equation's LaTeX during the presentation, **click it** (a "LaTeX
-copied" note confirms). Copying selected text with Ctrl/Cmd+C also works: any
+copied" note confirms). `<latex>` figures work the same way and copy the complete LaTeX document they
+were compiled from, so it can be pasted into a `.tex` file as is. Copying selected text with Ctrl/Cmd+C also works: any
 equations in the selection are copied as `$…$` / `$$…$$` source.
 
 Custom macros go in `vite.config.js`:
